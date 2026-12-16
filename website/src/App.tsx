@@ -93,6 +93,13 @@ export default function App() {
             {', advised by '}
             <a href="https://www.kaistdmlab.org/jaegil">Prof. Jae-Gil Lee</a>.
           </p>
+          <div className="research">
+            <p>My research interests lie in <strong>Machine Learning Systems (MLSys)</strong>, with a focus on improving the computational efficiency and scalability of large-scale AI models. I am particularly interested in how model characteristics and system resources can be jointly exploited to enable efficient inference and serving.</p>
+            <h2>Efficient inference through model-aware system design.</h2>
+            <p>Different AI models exhibit distinct computational patterns, dependencies, and redundancies. Rather than treating models as black boxes, I am interested in exploiting their intrinsic characteristics to design efficient execution strategies. My previous research has explored hybrid parallelism for accelerating diffusion-based generative models across multiple GPUs.</p>
+            <h2>Scalable serving beyond conventional execution.</h2>
+            <p>As large-scale AI models become increasingly complex, efficiently serving them requires more than simply adding computational resources. My current research explores how different stages of inference can be decomposed, distributed, and coordinated across GPUs, with a particular focus on prefill–decode disaggregation and speculative decoding. My goal is to improve resource utilization and serving performance under diverse workloads.</p>
+          </div>
         </section>
         <section aria-labelledby="news-title" className="entry">
           <h2 id="news-title">news</h2>

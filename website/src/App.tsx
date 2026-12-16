@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GraduationCap, Mail, Moon, Sun } from 'lucide-react';
+import { Info, GraduationCap, Mail, Moon, Sun } from 'lucide-react';
 import { profile, publications } from './content';
 
 function PaperList({ papers }: { papers: typeof publications }) {
@@ -14,9 +14,19 @@ function PaperList({ papers }: { papers: typeof publications }) {
               <div>
                 <h3><a href={paper.pdf}>{paper.title}</a></h3>
                 <p className="paper-authors">{paper.authors.map((author, index) => (
-                  <span key={author}>{index > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}{author === paper.correspondingAuthor && <sup>*</sup>}</span>
-                ))}</p>
-                {paper.correspondingAuthor && <p><small>* Corresponding author</small></p>}
+                  <span key={author}>{index > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}{author === paper.correspondingAuthor && <sup>†</sup>}</span>
+                ))}
+                  {paper.correspondingAuthor && (
+                    <span className="author-info">
+                      <button type="button" aria-label="Author information" aria-describedby={`${paper.id}-author-note`}>
+                        <Info size={14} aria-hidden="true" />
+                      </button>
+                      <span className="author-tooltip" id={`${paper.id}-author-note`} role="tooltip">
+                        † Corresponding author
+                      </span>
+                    </span>
+                  )}
+                </p>
                 <p>In <em>{paper.venue}</em>, {paper.year}</p>
                 <div className="paper-links"><a href={paper.pdf}>PDF</a><a href={paper.code}>Code</a></div>
               </div>

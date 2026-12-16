@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GraduationCap, Mail, Moon, Sun } from 'lucide-react';
-import { profile, news, publications } from './content';
+import { profile, publications } from './content';
 
 export default function App() {
   const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -37,16 +37,31 @@ export default function App() {
         </section>
         <section aria-labelledby="news-title" className="entry">
           <h2 id="news-title">news</h2>
-          <dl className="news">{news.map(({ date, text }) => (
-            <div key={date}><dt>{date}</dt><dd>{text}</dd></div>
-          ))}</dl>
+          <dl className="news">
+            <div>
+              <dt><time dateTime="2026-02">Feb 2026</time></dt>
+              <dd>Our paper <a href="#hybridiff">{publications[0].title}</a> was accepted at CVPR 2026! 🎉🥳</dd>
+            </div>
+          </dl>
         </section>
         <section id="publications" aria-labelledby="publications-title" className="entry">
           <h2 id="publications-title">publications</h2>
-          {publications.map(({ title, topic }) => (
-            <article className="publication" key={title}>
-              <span className="badge">Sample</span>
-              <div><h3>{title}</h3><p>{topic}</p></div>
+          {publications.map((paper) => (
+            <article className="publication" key={paper.id} id={paper.id}>
+              <div className="publication-preview">
+                <span className="badge">{paper.badge}</span>
+                <a href={paper.image} aria-label="View full-size Hybridiff figure">
+                  <img src={paper.image} width={294} height={168} alt="Comparison of data, pipeline, and hybrid parallel processing for diffusion inference" />
+                </a>
+              </div>
+              <div>
+                <h3><a href={paper.pdf}>{paper.title}</a></h3>
+                <p className="paper-authors">{paper.authors.map((author, index) => (
+                  <span key={author}>{index > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}</span>
+                ))}</p>
+                <p>In <em>{paper.venue}</em>, {paper.year}</p>
+                <div className="paper-links"><a href={paper.pdf}>PDF</a><a href={paper.code}>Code</a></div>
+              </div>
             </article>
           ))}
         </section>

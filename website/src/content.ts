@@ -6,12 +6,16 @@ export const profile = {
   scholar: 'https://scholar.google.com/citations?user=KpCOvqwAAAAJ&hl=ko',
 };
 
-export const news = [
-  { date: 'Dec 2026', text: 'Sample update · A personal research website is taking shape. 🎉🥳' },
-  { date: 'Nov 2026', text: 'Sample update · A research summary will be added here.' },
-];
-
 export const publications = [
-  { title: 'Learning from Limited Feedback', topic: 'Example publication · Machine learning' },
-  { title: 'Evaluating Models Across Changing Data', topic: 'Example publication · Model evaluation' },
+  {
+    id: 'hybridiff',
+    title: 'Accelerating Diffusion via Hybrid Data-Pipeline Parallelism Based on Conditional Guidance Scheduling',
+    authors: ['Euisoo Jung', 'Byunghyun Kim', 'Hyunjin Kim', 'Seonghye Cho', 'Jae-Gil Lee'],
+    badge: 'CVPR',
+    venue: 'The IEEE/CVF Conference on Computer Vision and Pattern Recognition',
+    year: 2026,
+    image: '/hybridiff.png',
+    pdf: 'https://openaccess.thecvf.com/content/CVPR2026/papers/Jung_Accelerating_Diffusion_via_Hybrid_Data-Pipeline_Parallelism_Based_on_Conditional_Guidance_CVPR_2026_paper.pdf',
+    code: 'https://github.com/kaist-dmlab/Hybridiff',
+  },
 ];

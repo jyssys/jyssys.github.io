@@ -60,3 +60,15 @@ footer { padding-block: 10px; background: #1c1c1d; color: #eee; text-align: cent
   .profile { width: min(60%, 200px); float: none; margin: 0 auto 20px; }
   .bio { margin-right: 0; }
 }
+
+.publication { grid-template-columns: minmax(85px, 16.67%) 1fr; scroll-margin-top: 76px; }
+.publication-preview { display: grid; gap: 6px; }
+.publication-preview img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.publication-preview .badge { background: #0e7fec; font-weight: 600; }
+.news a, .publication h3 a { color: var(--accent); text-decoration: none; }
+.news a:hover, .publication h3 a:hover { text-decoration: underline; }
+.publication h3 { font-size: 1.2rem; margin-bottom: 3px; }
+.paper-authors { margin-bottom: 3px; }
+.paper-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.paper-links a { color: var(--ink); border: 1px solid var(--divider); border-radius: 4px; padding: 2px 9px; font-size: .75rem; text-decoration: none; }
+.paper-links a:hover { color: var(--accent); border-color: var(--accent); }

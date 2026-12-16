@@ -1,6 +1,7 @@
 export const profile = {
   name: 'Euisoo Jung',
   bio: "Hello! I'm Euisoo Jung (정의수), an M.S. student in the Department of Industrial & Systems Engineering at KAIST.",
+  cvUrl: '', // Add the PDF to website/public and set its path here.
   email: 'jyssys@gmail.com',
   linkedin: 'https://www.linkedin.com/in/euisoo-jung-5975a0243/',
   scholar: 'https://scholar.google.com/citations?user=KpCOvqwAAAAJ&hl=ko',

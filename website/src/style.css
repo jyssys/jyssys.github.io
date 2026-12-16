@@ -52,7 +52,7 @@ dd, p { margin: 0; }
 .publication { display: grid; grid-template-columns: minmax(70px, 15%) 1fr; align-items: start; gap: 18px; margin-block: 18px; }
 .badge { padding: 4px 8px; text-align: center; border-radius: 4px; background: #3159a8; color: white; font-size: .8rem; }
 h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-.publication p, #cv p { color: var(--muted); }
+.publication p { color: var(--muted); }
 footer { padding-block: 10px; background: #1c1c1d; color: #eee; text-align: center; font-size: .75rem; }
 @media (max-width: 560px) {
   nav { gap: 15px; }
@@ -79,6 +79,8 @@ nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .publication-year > h2 { color: var(--muted); text-align: right; border-bottom: 1px solid var(--divider); padding-bottom: 5px; }
 
 .author-info { position: relative; display: inline-flex; margin-inline-start: 5px; vertical-align: middle; }
-.author-info button { display: inline-grid; place-items: center; padding: 3px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: help; }
+.author-info button { display: inline-grid; place-items: center; padding: 3px; border: 1px solid #a2b4d8; border-radius: 50%; background: #fff; color: #254d9a; cursor: help; }
 .author-tooltip { position: absolute; z-index: 2; right: 0; bottom: 100%; visibility: hidden; padding: 4px 8px; border: 1px solid var(--divider); border-radius: 5px; background: var(--paper); color: var(--ink); font-size: .8rem; white-space: nowrap; }
 .author-info:hover .author-tooltip, .author-info:focus-within .author-tooltip { visibility: visible; }
+
+.nav-unavailable { color: var(--muted); }

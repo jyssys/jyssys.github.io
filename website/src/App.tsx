@@ -69,7 +69,7 @@ export default function App() {
         <nav className="frame" aria-label="Main navigation">
           <a href="/" aria-current={!isPublications ? 'page' : undefined}>about</a>
           <a href="/publications/" aria-current={isPublications ? 'page' : undefined}>publications</a>
-          <a href="/#cv">cv</a>
+          {profile.cvUrl ? <a href={profile.cvUrl}>cv</a> : <span className="nav-unavailable" title="CV PDF coming soon">cv</span>}
           <button type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setDark(!dark)}>
             {dark ? <Sun size={17} /> : <Moon size={17} />}
           </button>
@@ -110,10 +110,6 @@ export default function App() {
         <section id="publications" aria-labelledby="publications-title" className="entry">
           <h2 id="publications-title"><a href="/publications/">publications</a></h2>
           <PaperList papers={publications} />
-        </section>
-        <section id="cv" aria-labelledby="cv-title" className="entry">
-          <h2 id="cv-title">cv</h2>
-          <p>Coming soon.</p>
         </section>
         </>}
       </main>

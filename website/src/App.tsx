@@ -1,38 +1,55 @@
-import { GraduationCap, Mail } from 'lucide-react';
-import { profile } from './content';
+import { useState } from 'react';
+import { GraduationCap, Mail, Moon, Sun } from 'lucide-react';
+import { profile, news, publications } from './content';
 
 export default function App() {
+  const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
+
   return (
-    <>
+    <div className="site" data-theme={dark ? 'dark' : 'light'}>
       <header className="header">
         <nav className="frame" aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#publications">Publications</a>
-          <a href="#cv">CV</a>
+          <a href="#about">about</a>
+          <a href="#publications">publications</a>
+          <a href="#cv">cv</a>
+          <button type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setDark(!dark)}>
+            {dark ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
         </nav>
       </header>
       <main className="frame">
         <section id="about" aria-labelledby="name" className="intro">
-          <div>
-            <h1 id="name">{profile.name}</h1>
+          <h1 id="name"><strong>{profile.name.split(' ')[0]}</strong> {profile.name.split(' ').slice(1).join(' ')}</h1>
+          <aside className="profile" aria-label="Contact">
+            <div className="photo-space" aria-hidden="true" />
             <address className="contacts">
-              <a href={`mailto:${profile.email}`}><Mail size={16} aria-hidden="true" />Email</a>
-              <a href={profile.linkedin}>LinkedIn</a>
-              <a href={profile.scholar}><GraduationCap size={18} aria-hidden="true" />Google Scholar</a>
+              <a aria-label="Email" title="Email" href={`mailto:${profile.email}`}><Mail /></a>
+              <a aria-label="LinkedIn" title="LinkedIn" href={profile.linkedin}><b aria-hidden="true">in</b></a>
+              <a aria-label="Google Scholar" title="Google Scholar" href={profile.scholar}><GraduationCap /></a>
             </address>
-          </div>
-          <div className="monogram" aria-hidden="true">EJ</div>
+          </aside>
+        </section>
+        <section aria-labelledby="news-title" className="entry">
+          <h2 id="news-title">news</h2>
+          <dl className="news">{news.map(({ date, text }) => (
+            <div key={date}><dt>{date}</dt><dd>{text}</dd></div>
+          ))}</dl>
         </section>
         <section id="publications" aria-labelledby="publications-title" className="entry">
-          <h2 id="publications-title">Publications</h2>
-          <p><a href={profile.scholar}>View publications on Google Scholar ↗</a></p>
+          <h2 id="publications-title">publications</h2>
+          {publications.map(({ title, topic }) => (
+            <article className="publication" key={title}>
+              <span className="badge">Sample</span>
+              <div><h3>{title}</h3><p>{topic}</p></div>
+            </article>
+          ))}
         </section>
         <section id="cv" aria-labelledby="cv-title" className="entry">
-          <h2 id="cv-title">CV</h2>
+          <h2 id="cv-title">cv</h2>
           <p>Coming soon.</p>
         </section>
       </main>
-      <footer className="frame">© {new Date().getFullYear()} {profile.name}</footer>
-    </>
+      <footer><div className="frame">© {new Date().getFullYear()} {profile.name}</div></footer>
+    </div>
   );
 }

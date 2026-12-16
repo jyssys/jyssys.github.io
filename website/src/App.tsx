@@ -14,8 +14,9 @@ function PaperList({ papers }: { papers: typeof publications }) {
               <div>
                 <h3><a href={paper.pdf}>{paper.title}</a></h3>
                 <p className="paper-authors">{paper.authors.map((author, index) => (
-                  <span key={author}>{index > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}</span>
+                  <span key={author}>{index > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}{author === paper.correspondingAuthor && <sup>*</sup>}</span>
                 ))}</p>
+                {paper.correspondingAuthor && <p><small>* Corresponding author</small></p>}
                 <p>In <em>{paper.venue}</em>, {paper.year}</p>
                 <div className="paper-links"><a href={paper.pdf}>PDF</a><a href={paper.code}>Code</a></div>
               </div>

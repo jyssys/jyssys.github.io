@@ -11,6 +11,7 @@ export const publications = [
     id: 'hybridiff',
     title: 'Accelerating Diffusion via Hybrid Data-Pipeline Parallelism Based on Conditional Guidance Scheduling',
     authors: ['Euisoo Jung', 'Byunghyun Kim', 'Hyunjin Kim', 'Seonghye Cho', 'Jae-Gil Lee'],
+    correspondingAuthor: 'Jae-Gil Lee',
     badge: 'CVPR',
     venue: 'The IEEE/CVF Conference on Computer Vision and Pattern Recognition',
     year: 2026,

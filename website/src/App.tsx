@@ -2,22 +2,70 @@ import { useState } from 'react';
 import { GraduationCap, Mail, Moon, Sun } from 'lucide-react';
 import { profile, publications } from './content';
 
+function PaperList({ papers }: { papers: typeof publications }) {
+  return papers.map((paper) => (
+            <article className="publication" key={paper.id} id={paper.id}>
+              <div className="publication-preview">
+                <span className="badge">{paper.badge}</span>
+                <a href={paper.image} aria-label="View full-size Hybridiff figure">
+                  <img src={paper.image} width={294} height={168} alt="Comparison of data, pipeline, and hybrid parallel processing for diffusion inference" />
+                </a>
+              </div>
+              <div>
+                <h3><a href={paper.pdf}>{paper.title}</a></h3>
+                <p className="paper-authors">{paper.authors.map((author, index) => (
+                  <span key={author}>{index > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}</span>
+                ))}</p>
+                <p>In <em>{paper.venue}</em>, {paper.year}</p>
+                <div className="paper-links"><a href={paper.pdf}>PDF</a><a href={paper.code}>Code</a></div>
+              </div>
+            </article>
+          ));
+}
+
+function PublicationsPage() {
+  const [query, setQuery] = useState('');
+  const terms = query.toLowerCase().trim().split(/\s+/);
+  const matches = publications.filter((paper) => {
+    const text = [paper.title, ...paper.authors, paper.badge, paper.venue, paper.year].join(' ').toLowerCase();
+    return terms.every((term) => text.includes(term));
+  });
+  const years = [...new Set(matches.map((paper) => paper.year))].sort((a, b) => b - a);
+
+  return (
+    <>
+      <h1>publications</h1>
+      <input className="publication-filter" type="search" aria-label="Filter publications"
+        placeholder="Type to filter" value={query} onChange={(event) => setQuery(event.target.value)} />
+      {years.map((year) => (
+        <section className="publication-year" key={year} aria-labelledby={`year-${year}`}>
+          <h2 id={`year-${year}`}>{year}</h2>
+          <PaperList papers={matches.filter((paper) => paper.year === year)} />
+        </section>
+      ))}
+      {matches.length === 0 && <p role="status">No matching publications.</p>}
+    </>
+  );
+}
+
 export default function App() {
+  const isPublications = /^\/publications(?:\/|$)/.test(window.location.pathname);
   const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
 
   return (
     <div className="site" data-theme={dark ? 'dark' : 'light'}>
       <header className="header">
         <nav className="frame" aria-label="Main navigation">
-          <a href="#about">about</a>
-          <a href="#publications">publications</a>
-          <a href="#cv">cv</a>
+          <a href="/" aria-current={!isPublications ? 'page' : undefined}>about</a>
+          <a href="/publications/" aria-current={isPublications ? 'page' : undefined}>publications</a>
+          <a href="/#cv">cv</a>
           <button type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setDark(!dark)}>
             {dark ? <Sun size={17} /> : <Moon size={17} />}
           </button>
         </nav>
       </header>
       <main className="frame">
+        {isPublications ? <PublicationsPage /> : <>
         <section id="about" aria-labelledby="name" className="intro">
           <h1 id="name"><strong>{profile.name.split(' ')[0]}</strong> {profile.name.split(' ').slice(1).join(' ')}</h1>
           <aside className="profile" aria-label="Contact">
@@ -45,30 +93,14 @@ export default function App() {
           </dl>
         </section>
         <section id="publications" aria-labelledby="publications-title" className="entry">
-          <h2 id="publications-title">publications</h2>
-          {publications.map((paper) => (
-            <article className="publication" key={paper.id} id={paper.id}>
-              <div className="publication-preview">
-                <span className="badge">{paper.badge}</span>
-                <a href={paper.image} aria-label="View full-size Hybridiff figure">
-                  <img src={paper.image} width={294} height={168} alt="Comparison of data, pipeline, and hybrid parallel processing for diffusion inference" />
-                </a>
-              </div>
-              <div>
-                <h3><a href={paper.pdf}>{paper.title}</a></h3>
-                <p className="paper-authors">{paper.authors.map((author, index) => (
-                  <span key={author}>{index > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}</span>
-                ))}</p>
-                <p>In <em>{paper.venue}</em>, {paper.year}</p>
-                <div className="paper-links"><a href={paper.pdf}>PDF</a><a href={paper.code}>Code</a></div>
-              </div>
-            </article>
-          ))}
+          <h2 id="publications-title"><a href="/publications/">publications</a></h2>
+          <PaperList papers={publications} />
         </section>
         <section id="cv" aria-labelledby="cv-title" className="entry">
           <h2 id="cv-title">cv</h2>
           <p>Coming soon.</p>
         </section>
+        </>}
       </main>
       <footer><div className="frame">© Copyright 2026 {profile.name}. Last updated: <time dateTime="2026-12-16">December 16, 2026</time>.</div></footer>
     </div>

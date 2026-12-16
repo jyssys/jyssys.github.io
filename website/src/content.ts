@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Euisoo Jung',
-  bio: "Hello! I'm Euisoo Jung (정의수), an M.S. student in the Department of Industrial & Systems Engineering at KAIST. I am a member of the Data Mining Lab (DM Lab), advised by Prof. Jae-Gil Lee.",
+  bio: "Hello! I'm Euisoo Jung (정의수), an M.S. student in the Department of Industrial & Systems Engineering at KAIST.",
   email: 'jyssys@gmail.com',
   linkedin: 'https://www.linkedin.com/in/euisoo-jung-5975a0243/',
   scholar: 'https://scholar.google.com/citations?user=KpCOvqwAAAAJ&hl=ko',

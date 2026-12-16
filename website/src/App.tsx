@@ -28,7 +28,12 @@ export default function App() {
               <a aria-label="Google Scholar" title="Google Scholar" href={profile.scholar}><GraduationCap /></a>
             </address>
           </aside>
-          <p className="bio">{profile.bio}</p>
+          <p className="bio">
+            {profile.bio}{' I am a member of the '}
+            <a href="https://www.kaistdmlab.org/">Data Mining Lab (DM Lab)</a>
+            {', advised by '}
+            <a href="https://www.kaistdmlab.org/jaegil">Prof. Jae-Gil Lee</a>.
+          </p>
         </section>
         <section aria-labelledby="news-title" className="entry">
           <h2 id="news-title">news</h2>

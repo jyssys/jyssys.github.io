@@ -39,6 +39,8 @@ h2 { font-size: 2rem; margin: 0 0 14px; }
 .profile { width: 30%; max-width: 270px; float: right; }
 .portrait { display: block; width: 100%; height: auto; border-radius: 50%; box-shadow: 0 3px 9px #0002; }
 .bio { margin-right: calc(30% + 28px); }
+.bio a { color: var(--accent); text-decoration: none; }
+.bio a:hover { text-decoration: underline; }
 .contacts { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 12px; font-style: normal; }
 .contacts a { display: inline-grid; place-items: center; width: 32px; height: 34px; }
 .contacts b { border: 2px solid currentColor; border-radius: 3px; font-size: 16px; line-height: 18px; padding-inline: 2px; }

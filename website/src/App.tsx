@@ -6,7 +6,7 @@ function PaperList({ papers }: { papers: typeof publications }) {
   return papers.map((paper) => (
             <article className="publication" key={paper.id} id={paper.id}>
               <div className="publication-preview">
-                <span className="badge">{paper.badge}</span>
+                <span className="badge">{paper.badge} {paper.year}</span>
                 <a href={paper.image} aria-label="View full-size Hybridiff figure">
                   <img src={paper.image} width={294} height={168} alt="Comparison of data, pipeline, and hybrid parallel processing for diffusion inference" />
                 </a>
@@ -90,6 +90,10 @@ export default function App() {
             <div>
               <dt><time dateTime="2026-02">Feb 2026</time></dt>
               <dd>Our paper <a href="https://huggingface.co/papers/2602.21760">{publications[0].title}</a> was accepted at CVPR 2026! 🎉🥳</dd>
+            </div>
+            <div>
+              <dt><time dateTime="2025-09">Sep 2025</time></dt>
+              <dd>I started my M.S. program at <a href="https://www.kaistdmlab.org/">Data Mining Lab (DM Lab)</a> at KAIST.</dd>
             </div>
           </dl>
         </section>

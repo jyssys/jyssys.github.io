@@ -88,7 +88,7 @@ export default function App() {
           <dl className="news">
             <div>
               <dt><time dateTime="2026-02">Feb 2026</time></dt>
-              <dd>Our paper <a href="#hybridiff">{publications[0].title}</a> was accepted at CVPR 2026! 🎉🥳</dd>
+              <dd>Our paper <a href="https://huggingface.co/papers/2602.21760">{publications[0].title}</a> was accepted at CVPR 2026! 🎉🥳</dd>
             </div>
           </dl>
         </section>

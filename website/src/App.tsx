@@ -21,13 +21,14 @@ export default function App() {
         <section id="about" aria-labelledby="name" className="intro">
           <h1 id="name"><strong>{profile.name.split(' ')[0]}</strong> {profile.name.split(' ').slice(1).join(' ')}</h1>
           <aside className="profile" aria-label="Contact">
-            <div className="photo-space" aria-hidden="true" />
+            <img className="portrait" src="/profile.jpg" alt="Euisoo Jung" width={662} height={662} />
             <address className="contacts">
               <a aria-label="Email" title="Email" href={`mailto:${profile.email}`}><Mail /></a>
               <a aria-label="LinkedIn" title="LinkedIn" href={profile.linkedin}><b aria-hidden="true">in</b></a>
               <a aria-label="Google Scholar" title="Google Scholar" href={profile.scholar}><GraduationCap /></a>
             </address>
           </aside>
+          <p className="bio">{profile.bio}</p>
         </section>
         <section aria-labelledby="news-title" className="entry">
           <h2 id="news-title">news</h2>

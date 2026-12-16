@@ -50,7 +50,7 @@ export default function App() {
           <p>Coming soon.</p>
         </section>
       </main>
-      <footer><div className="frame">© {new Date().getFullYear()} {profile.name}</div></footer>
+      <footer><div className="frame">© Copyright 2026 {profile.name}. Last updated: <time dateTime="2026-12-16">December 16, 2026</time>.</div></footer>
     </div>
   );
 }
